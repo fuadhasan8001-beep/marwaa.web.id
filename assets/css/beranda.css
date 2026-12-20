@@ -1,0 +1,1320 @@
+/* ==========================================================================
+   Beranda — page-scoped redesign
+   Only loaded by index.html. Other pages keep using style.css untouched.
+   ========================================================================== */
+
+body[data-page="beranda"] {
+  --gold: #d9b78c;
+  --cream: #f8f1e4;
+  --muted: #c6a7b8;
+  --b-bg: #240718;
+  --b-bg-deep: #1c0412;
+  --b-accent: #d9b78c;
+  --b-cream: #f8f1e4;
+  --b-cream-2: #efe3d1;
+  --b-ink: #2a0a1c;
+  --b-muted: #c6a7b8;
+  --b-line: rgba(248, 241, 228, 0.14);
+  --b-line-strong: rgba(248, 241, 228, 0.3);
+}
+
+/* ---------- Shared header, tuned for Beranda ---------- */
+body[data-page="beranda"] .site-header {
+  background: rgba(32, 6, 21, 0.72);
+  border-bottom-color: var(--b-line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+body[data-page="beranda"] .site-header.is-scrolled {
+  background: rgba(28, 4, 18, 0.9);
+}
+
+body[data-page="beranda"] .header-inner {
+  height: 72px;
+  gap: 24px;
+}
+
+body[data-page="beranda"] .brand {
+  font-size: 1.04rem;
+}
+
+body[data-page="beranda"] .brand-mark {
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+}
+
+body[data-page="beranda"] .nav {
+  gap: 24px;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+body[data-page="beranda"] .nav a {
+  color: rgba(248, 241, 228, 0.58);
+}
+
+body[data-page="beranda"] .nav a:hover,
+body[data-page="beranda"] .nav a.is-active {
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .header-cta {
+  display: none;
+}
+
+body[data-page="beranda"] .header-actions {
+  gap: 10px;
+}
+
+body[data-page="beranda"] .header-actions::before {
+  content: "Tulungagung, ID";
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: rgba(248, 241, 228, 0.03);
+  color: var(--b-muted);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body[data-page="beranda"] .header-actions::after {
+  content: "M";
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--b-cream);
+  color: var(--b-ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------- Hero ---------- */
+body[data-page="beranda"] .b-hero {
+  position: relative;
+  padding: 58px 0 34px;
+  overflow: hidden;
+}
+
+body[data-page="beranda"] .b-hero::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  right: 2%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(145, 42, 99, 0.32), transparent 68%);
+  pointer-events: none;
+}
+
+body[data-page="beranda"] .b-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
+  gap: clamp(30px, 4.2vw, 60px);
+  align-items: start;
+}
+
+body[data-page="beranda"] .b-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="beranda"] .b-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 0.61rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--b-muted);
+}
+
+body[data-page="beranda"] .b-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+body[data-page="beranda"] .b-hero-kicker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+body[data-page="beranda"] .b-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: rgba(248, 241, 228, 0.03);
+  color: var(--b-cream);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body[data-page="beranda"] .b-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-hero-copy h1 {
+  margin: 22px 0 22px;
+  max-width: 18ch;
+  font-size: clamp(2.7rem, 5.2vw, 4.55rem);
+}
+
+body[data-page="beranda"] .b-hero-copy h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+body[data-page="beranda"] .b-hero-copy h1 em.b-em-cream {
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-lead {
+  max-width: 50ch;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--b-muted);
+}
+
+body[data-page="beranda"] .b-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 26px;
+}
+
+body[data-page="beranda"] .b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease),
+    color 0.3s var(--ease), border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+body[data-page="beranda"] .b-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--ease);
+}
+
+body[data-page="beranda"] .b-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+body[data-page="beranda"] .b-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+body[data-page="beranda"] .b-btn--primary {
+  background: var(--b-cream);
+  border-color: var(--b-cream);
+  color: var(--b-ink);
+}
+
+body[data-page="beranda"] .b-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -16px rgba(248, 241, 228, 0.42);
+}
+
+body[data-page="beranda"] .b-btn--ghost {
+  border-color: var(--b-line-strong);
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-btn--ghost:hover {
+  background: rgba(248, 241, 228, 0.07);
+  border-color: rgba(248, 241, 228, 0.5);
+  transform: translateY(-2px);
+}
+
+body[data-page="beranda"] .b-btn--outline {
+  border-color: var(--b-line-strong);
+  background: transparent;
+  color: var(--b-cream);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+body[data-page="beranda"] .b-btn--outline:hover {
+  background: rgba(248, 241, 228, 0.07);
+  border-color: rgba(248, 241, 228, 0.5);
+  transform: translateY(-2px);
+}
+
+body[data-page="beranda"] .b-btn--outline span {
+  color: var(--b-muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+body[data-page="beranda"] .b-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 50ch;
+  font-size: 0.71rem;
+  line-height: 1.55;
+  color: var(--b-muted);
+}
+
+body[data-page="beranda"] .b-hero-note p {
+  margin: 0;
+}
+
+body[data-page="beranda"] .b-note-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 1px solid var(--b-line);
+  border-radius: 50%;
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-note-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- Portrait ---------- */
+body[data-page="beranda"] .b-hero-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: clamp(46px, 5.2vw, 68px);
+  margin-left: auto;
+}
+
+body[data-page="beranda"] .b-portrait-glow {
+  position: absolute;
+  top: -9%;
+  right: -18%;
+  width: 86%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(248, 241, 228, 0.24);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 33, 84, 0.18), rgba(74, 15, 48, 0.06) 58%, transparent 72%);
+  pointer-events: none;
+}
+
+body[data-page="beranda"] .b-portrait-glow::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(248, 241, 228, 0.12);
+  border-radius: 50%;
+}
+
+body[data-page="beranda"] .b-portrait {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 320px);
+  margin: 0;
+  padding: 9px;
+  border: 1px solid rgba(248, 241, 228, 0.3);
+  border-radius: 27px;
+  background: linear-gradient(145deg, rgba(248, 241, 228, 0.14), rgba(248, 241, 228, 0.03));
+  box-shadow: 0 44px 84px -52px rgba(0, 0, 0, 0.92);
+}
+
+body[data-page="beranda"] .b-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 4.9;
+  object-fit: cover;
+  border-radius: 19px;
+  filter: sepia(0.08) saturate(0.95) contrast(1.03) brightness(1.02);
+}
+
+body[data-page="beranda"] .b-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 19px;
+  background: linear-gradient(180deg, transparent 52%, rgba(32, 6, 21, 0.72) 100%);
+  pointer-events: none;
+}
+
+body[data-page="beranda"] .b-portrait-label {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  z-index: 2;
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-portrait-label small {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 241, 228, 0.68);
+}
+
+body[data-page="beranda"] .b-portrait-label strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+body[data-page="beranda"] .b-portrait-arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(248, 241, 228, 0.32);
+  border-radius: 50%;
+  background: rgba(32, 6, 21, 0.42);
+  color: var(--b-cream);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+body[data-page="beranda"] .b-portrait-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+body[data-page="beranda"] .b-portrait-arrow:hover {
+  background: var(--b-cream);
+  color: var(--b-ink);
+  transform: translate(1px, -1px);
+}
+
+body[data-page="beranda"] .b-availability {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -17px;
+  padding: 9px 15px;
+  border: 1px solid rgba(248, 241, 228, 0.22);
+  border-radius: 999px;
+  background: rgba(34, 7, 22, 0.74);
+  color: var(--b-cream);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body[data-page="beranda"] .b-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #9bd6a8;
+  box-shadow: 0 0 0 4px rgba(155, 214, 168, 0.12);
+}
+
+/* ---------- Stats ---------- */
+body[data-page="beranda"] .b-stats {
+  padding: 16px 0 46px;
+}
+
+body[data-page="beranda"] .b-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-page="beranda"] .b-stat {
+  position: relative;
+  padding: 19px 22px 21px;
+  border: 1px solid rgba(42, 10, 28, 0.06);
+  border-radius: 22px;
+  background: var(--b-cream);
+  color: var(--b-ink);
+  box-shadow: 0 26px 52px -42px rgba(0, 0, 0, 0.68);
+}
+
+body[data-page="beranda"] .b-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+body[data-page="beranda"] .b-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(42, 10, 28, 0.14);
+  border-radius: 50%;
+  color: var(--plum);
+}
+
+body[data-page="beranda"] .b-stat-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+body[data-page="beranda"] .b-stat-num {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--b-ink);
+}
+
+body[data-page="beranda"] .b-stat p {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Selected works ---------- */
+body[data-page="beranda"] .b-works {
+  padding: 58px 0 48px;
+  border-top: 1px solid var(--b-line);
+}
+
+body[data-page="beranda"] .b-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+body[data-page="beranda"] .b-section-head h2 {
+  margin: 12px 0 0;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  line-height: 1.1;
+}
+
+body[data-page="beranda"] .b-section-desc {
+  max-width: 38ch;
+  margin: 0 0 4px;
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: var(--b-muted);
+  text-align: right;
+}
+
+body[data-page="beranda"] .b-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body[data-page="beranda"] .b-work-card {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 9px 0;
+  border: 1px solid rgba(42, 10, 28, 0.06);
+  border-radius: 26px;
+  background: var(--b-cream);
+  color: var(--b-ink);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+body[data-page="beranda"] .b-work-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 42px 74px -46px rgba(0, 0, 0, 0.82);
+}
+
+body[data-page="beranda"] .b-work-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 19px;
+  background: var(--cream-soft);
+}
+
+body[data-page="beranda"] .b-work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.06) saturate(0.95) contrast(1.02);
+  transition: transform 0.9s var(--ease);
+}
+
+body[data-page="beranda"] .b-work-card:hover .b-work-media img {
+  transform: scale(1.045);
+}
+
+body[data-page="beranda"] .b-work-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 12px;
+  border: 1px solid rgba(248, 241, 228, 0.22);
+  border-radius: 999px;
+  background: rgba(32, 6, 21, 0.72);
+  color: var(--b-cream);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body[data-page="beranda"] .b-work-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 14px 16px;
+}
+
+body[data-page="beranda"] .b-work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body[data-page="beranda"] .b-work-tags span {
+  padding: 5px 9px;
+  border: 1px solid rgba(42, 10, 28, 0.14);
+  border-radius: 999px;
+  background: rgba(42, 10, 28, 0.03);
+  color: var(--plum);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body[data-page="beranda"] .b-work-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--b-ink);
+}
+
+body[data-page="beranda"] .b-work-body p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+body[data-page="beranda"] .b-work-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(42, 10, 28, 0.12);
+  color: var(--ink-muted);
+  font-size: 0.57rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.25s var(--ease);
+}
+
+body[data-page="beranda"] .b-work-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+body[data-page="beranda"] .b-work-link:hover {
+  color: var(--plum);
+}
+
+body[data-page="beranda"] .b-works-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* ---------- CTA ---------- */
+body[data-page="beranda"] .b-cta-section {
+  padding: 48px 0 58px;
+  border-top: 1px solid var(--b-line);
+  background: linear-gradient(180deg, rgba(74, 15, 58, 0.18), rgba(74, 15, 58, 0.04));
+}
+
+body[data-page="beranda"] .b-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  overflow: hidden;
+  padding: clamp(30px, 4.5vw, 52px);
+  border: 1px solid rgba(248, 241, 228, 0.18);
+  border-radius: 30px;
+  background:
+    radial-gradient(600px 300px at 88% -20%, rgba(217, 183, 140, 0.16), transparent 70%),
+    linear-gradient(120deg, #380b25 0%, #571338 52%, #360a23 100%);
+}
+
+body[data-page="beranda"] .b-cta::before {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -160px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(248, 241, 228, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body[data-page="beranda"] .b-cta::after {
+  content: "";
+  position: absolute;
+  right: 40px;
+  bottom: -240px;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(248, 241, 228, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body[data-page="beranda"] .b-cta>* {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="beranda"] .b-cta h2 {
+  margin: 12px 0 0;
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--b-cream);
+}
+
+body[data-page="beranda"] .b-cta p {
+  max-width: 48ch;
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--b-muted);
+}
+
+body[data-page="beranda"] .b-cta .b-btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- Compact footer ---------- */
+body[data-page="beranda"] .site-footer {
+  margin-top: 0;
+  padding: 34px 0 26px;
+  border-top: 1px solid var(--b-line);
+  background: linear-gradient(180deg, rgba(28, 4, 18, 0.2), rgba(20, 3, 13, 0.6));
+}
+
+body[data-page="beranda"] .footer-grid {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+body[data-page="beranda"] .footer-brand {
+  display: contents;
+}
+
+body[data-page="beranda"] .footer-brand .brand {
+  order: 1;
+  margin: 0;
+}
+
+body[data-page="beranda"] .footer-brand p {
+  display: none;
+}
+
+body[data-page="beranda"] .footer-socials {
+  display: flex;
+  align-items: center;
+  order: 3;
+  margin: 0;
+  margin-left: 8px;
+}
+
+body[data-page="beranda"] .footer-socials::before {
+  content: "Sosial Media";
+  margin-right: 6px;
+  color: var(--b-muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body[data-page="beranda"] .footer-col {
+  display: none;
+}
+
+body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  order: 2;
+  margin-left: auto;
+}
+
+body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) h4 {
+  display: none;
+}
+
+body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) a {
+  display: inline-block;
+  padding: 0;
+  color: var(--b-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease);
+}
+
+body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) a:hover {
+  color: var(--b-cream);
+  transform: none;
+}
+
+body[data-page="beranda"] .footer-bottom {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--b-line);
+  font-size: 0.64rem;
+  color: var(--b-muted);
+}
+
+body[data-page="beranda"] .footer-bottom span:last-child {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  body[data-page="beranda"] .b-hero-copy h1 {
+    font-size: clamp(2.6rem, 5.6vw, 4rem);
+  }
+
+  body[data-page="beranda"] .b-hero-grid {
+    gap: 40px;
+  }
+
+  body[data-page="beranda"] .b-portrait {
+    width: min(100%, 300px);
+  }
+
+  body[data-page="beranda"] .b-portrait-glow {
+    top: -7%;
+    right: -8%;
+    width: 84%;
+  }
+}
+
+@media (max-width: 900px) {
+
+  body[data-page="beranda"] .header-actions::before,
+  body[data-page="beranda"] .header-actions::after {
+    display: none;
+  }
+
+  body[data-page="beranda"] .nav {
+    top: 72px;
+    max-height: calc(100dvh - 72px);
+    background: #1c0412;
+  }
+
+  body[data-page="beranda"] .b-hero {
+    padding: 46px 0 30px;
+  }
+
+  body[data-page="beranda"] .b-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.56fr);
+    column-gap: 18px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  body[data-page="beranda"] .b-hero-copy h1 {
+    max-width: none;
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+  }
+
+  body[data-page="beranda"] .b-lead {
+    max-width: none;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  body[data-page="beranda"] .b-actions {
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  body[data-page="beranda"] .b-actions .b-btn {
+    padding: 10px 14px;
+    font-size: 0.68rem;
+  }
+
+  body[data-page="beranda"] .b-hero-note {
+    max-width: none;
+  }
+
+  body[data-page="beranda"] .b-hero-visual {
+    max-width: none;
+    width: 100%;
+    margin: 73px 0 0;
+  }
+
+  body[data-page="beranda"] .b-portrait {
+    width: 100%;
+    padding: 6px;
+    border-radius: 20px;
+  }
+
+  body[data-page="beranda"] .b-portrait img {
+    border-radius: 14px;
+  }
+
+  body[data-page="beranda"] .b-portrait::after {
+    inset: 6px;
+    border-radius: 14px;
+  }
+
+  body[data-page="beranda"] .b-portrait-label {
+    left: 13px;
+    bottom: 13px;
+  }
+
+  body[data-page="beranda"] .b-portrait-label small {
+    font-size: 0.4rem;
+    letter-spacing: 0.08em;
+  }
+
+  body[data-page="beranda"] .b-portrait-label strong {
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  body[data-page="beranda"] .b-portrait-arrow {
+    top: 11px;
+    right: 11px;
+    bottom: auto;
+    width: 26px;
+    height: 26px;
+  }
+
+  body[data-page="beranda"] .b-portrait-arrow svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  body[data-page="beranda"] .b-availability {
+    margin-top: -11px;
+    padding: 5px 8px;
+    font-size: 0.42rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
+
+  body[data-page="beranda"] .b-portrait-glow {
+    top: -7%;
+    right: -8%;
+    width: 84%;
+  }
+
+  body[data-page="beranda"] .b-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  body[data-page="beranda"] .b-stat {
+    padding: 16px 16px 18px;
+  }
+
+  body[data-page="beranda"] .b-stat-head {
+    font-size: 0.5rem;
+  }
+
+  body[data-page="beranda"] .b-section-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  body[data-page="beranda"] .b-section-desc {
+    max-width: 46ch;
+    text-align: left;
+  }
+
+  body[data-page="beranda"] .b-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  body[data-page="beranda"] .b-cta h2 {
+    max-width: 24ch;
+  }
+
+  body[data-page="beranda"] .footer-grid {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) {
+    margin-left: 0;
+  }
+
+  body[data-page="beranda"] .footer-socials {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-page="beranda"] .b-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    column-gap: 16px;
+    row-gap: 0;
+  }
+
+  body[data-page="beranda"] .b-hero-copy h1 {
+    max-width: none;
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+  }
+
+  body[data-page="beranda"] .b-hero-copy h1 br {
+    display: none;
+  }
+
+  body[data-page="beranda"] .b-hero-kicker {
+    gap: 9px;
+  }
+
+  body[data-page="beranda"] .b-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body[data-page="beranda"] .b-stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 16px 18px;
+  }
+
+  body[data-page="beranda"] .b-stat-head {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="beranda"] .b-stat-num {
+    margin-top: 4px;
+    font-size: 2.15rem;
+  }
+
+  body[data-page="beranda"] .b-stat p {
+    margin: 0;
+    text-align: right;
+    font-size: 0.66rem;
+  }
+
+  body[data-page="beranda"] .b-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="beranda"] .b-work-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  body[data-page="beranda"] .b-works {
+    padding: 46px 0 40px;
+  }
+
+  body[data-page="beranda"] .b-cta-section {
+    padding: 38px 0 46px;
+  }
+
+  body[data-page="beranda"] .b-cta {
+    padding: 28px 24px;
+    border-radius: 24px;
+  }
+
+  body[data-page="beranda"] .b-cta h2 {
+    max-width: none;
+  }
+
+  body[data-page="beranda"] .b-cta .b-btn {
+    width: 100%;
+  }
+
+  body[data-page="beranda"] .footer-grid {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body[data-page="beranda"] .footer-brand .brand {
+    order: 1;
+  }
+
+  body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) {
+    order: 2;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  body[data-page="beranda"] .footer-socials {
+    order: 3;
+    margin-left: 0;
+  }
+
+  body[data-page="beranda"] .footer-bottom {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="beranda"] .brand-text em {
+    display: inline;
+  }
+
+  body[data-page="beranda"] .b-hero {
+    padding: 38px 0 26px;
+  }
+
+  body[data-page="beranda"] .b-hero-copy {
+    display: contents;
+  }
+
+  body[data-page="beranda"] .b-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      "kicker kicker"
+      "title visual"
+      "lead lead"
+      "actions actions"
+      "note note";
+    column-gap: 14px;
+    row-gap: 0;
+  }
+
+  body[data-page="beranda"] .b-hero-kicker {
+    grid-area: kicker;
+  }
+
+  body[data-page="beranda"] .b-hero-visual {
+    grid-area: visual;
+    margin-top: 14px;
+  }
+
+  body[data-page="beranda"] .b-hero-copy h1 {
+    grid-area: title;
+    margin: 14px 0 14px;
+    font-size: clamp(1.5rem, 7.4vw, 2rem);
+  }
+
+  body[data-page="beranda"] .b-lead {
+    grid-area: lead;
+    font-size: 0.78rem;
+  }
+
+  body[data-page="beranda"] .b-actions {
+    grid-area: actions;
+    flex-direction: column;
+    margin: 16px 0;
+  }
+
+  body[data-page="beranda"] .b-actions .b-btn {
+    width: 100%;
+  }
+
+  body[data-page="beranda"] .b-hero-note {
+    grid-area: note;
+  }
+
+  body[data-page="beranda"] .b-hero-note {
+    align-items: flex-start;
+    font-size: 0.64rem;
+  }
+
+  body[data-page="beranda"] .b-portrait {
+    width: 100%;
+  }
+
+  body[data-page="beranda"] .b-portrait-label {
+    left: 10px;
+    bottom: 10px;
+  }
+
+  body[data-page="beranda"] .b-portrait-label small {
+    font-size: 0.44rem;
+  }
+
+  body[data-page="beranda"] .b-portrait-label strong {
+    font-size: 0.92rem;
+  }
+
+  body[data-page="beranda"] .b-portrait-arrow {
+    top: 9px;
+    right: 9px;
+    bottom: auto;
+    width: 28px;
+    height: 28px;
+  }
+
+  body[data-page="beranda"] .b-availability {
+    font-size: 0.46rem;
+  }
+
+  body[data-page="beranda"] .b-work-body {
+    padding: 16px 12px 14px;
+  }
+
+  body[data-page="beranda"] .b-section-head h2 {
+    font-size: 1.9rem;
+  }
+
+  body[data-page="beranda"] .b-btn--outline {
+    width: 100%;
+    font-size: 0.6rem;
+  }
+
+  body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: 10px 22px;
+    width: 100%;
+  }
+
+  body[data-page="beranda"] .footer-grid>.footer-col:nth-child(2) br {
+    display: none;
+  }
+
+  body[data-page="beranda"] .footer-socials a {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- Mobile burger menu (Beranda only) ---------- */
+@media (max-width: 900px) {
+  body[data-page="beranda"] .nav {
+    gap: 0;
+    padding: clamp(4px, 1.6vh, 12px) 24px calc(clamp(14px, 2.2vh, 24px) + env(safe-area-inset-bottom, 0px));
+    font-size: 1.12rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  body[data-page="beranda"] .nav a {
+    padding: clamp(12px, 3.2vh, 21px) 0;
+    font-size: 1.12rem;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    line-height: 1.45;
+    color: rgba(248, 241, 228, 0.58);
+  }
+
+  body[data-page="beranda"] .nav a:hover {
+    color: var(--cream);
+  }
+
+  body[data-page="beranda"] .nav a.is-active {
+    color: var(--gold);
+  }
+
+  body[data-page="beranda"] .nav a.nav-cta {
+    display: flex;
+    width: 100%;
+    margin-top: clamp(14px, 2.4vh, 22px);
+    padding: 15px 22px;
+    border-color: var(--cream);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-transform: none;
+  }
+
+  body[data-page="beranda"] .nav a.nav-cta:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  body[data-page="beranda"].menu-open .brand-text em {
+    display: none;
+  }
+}
