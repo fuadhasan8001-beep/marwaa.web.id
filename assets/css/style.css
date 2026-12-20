@@ -2076,6 +2076,13 @@ h3.display {
   display: block;
 }
 
+.form-invalid {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #8f2536;
+}
+
 .form-error {
   display: none;
   margin-top: 16px;

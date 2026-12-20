@@ -258,6 +258,7 @@
   if (form) {
     const success = document.querySelector("[data-form-success]");
     const error = document.querySelector("[data-form-error]");
+    const invalidMsg = document.querySelector("[data-form-invalid]");
     const submitBtn = form.querySelector('button[type="submit"]');
     const submitLabel = submitBtn ? submitBtn.innerHTML : "";
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -275,6 +276,7 @@
     form.querySelectorAll("input, select, textarea").forEach((field) => {
       field.addEventListener("input", () => {
         field.closest(".field")?.classList.remove("has-error");
+        if (invalidMsg) invalidMsg.hidden = true;
       });
       field.addEventListener("blur", () => {
         if (field.value.trim()) validateField(field);
@@ -289,11 +291,13 @@
       });
 
       if (!valid) {
+        if (invalidMsg) invalidMsg.hidden = false;
         const firstError = form.querySelector(".has-error input, .has-error select, .has-error textarea");
         if (firstError) firstError.focus();
         return;
       }
 
+      if (invalidMsg) invalidMsg.hidden = true;
       if (success) success.classList.remove("is-visible");
       if (error) error.classList.remove("is-visible");
 
