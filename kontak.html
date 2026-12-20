@@ -20,7 +20,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220c">
 </head>
 
 <body data-page="kontak">
@@ -61,7 +61,7 @@
                 </span>
                 <div>
                   <span>Email</span>
-                  <strong><a href="mailto:halo@Sannziee.studio">halo@Sannziee.studio</a></strong>
+                  <strong><a href="mailto:sannziee.studio@gmail.com">sannziee.studio@gmail.com</a></strong>
                 </div>
               </div>
               <div class="contact-item">
@@ -98,7 +98,7 @@
                 </span>
                 <div>
                   <span>Instagram</span>
-                  <strong><a href="https://instagram.com/Sannziee" target="_blank"
+                  <strong><a href="https://instagram.com/_sannziie_0" target="_blank"
                       rel="noopener">_sannziie_0</a></strong>
                 </div>
               </div>
@@ -116,7 +116,12 @@
             <h2>Ceritakan proyek Anda.</h2>
             <p>Isi formulir singkat di bawah. Kolom bertanda wajib perlu dilengkapi agar pesan dapat diproses.</p>
 
-            <form data-contact-form novalidate>
+            <form data-contact-form action="https://api.web3forms.com/submit" method="POST" novalidate>
+              <input type="hidden" name="access_key" value="38265014-9ad6-4056-9143-81105677b7f7">
+              <input type="hidden" name="subject" value="Pesan baru dari formulir kontak Sannziee Studio">
+              <input type="hidden" name="from_name" value="Sannziee Studio">
+              <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off"
+                aria-hidden="true">
               <div class="form-grid">
                 <div class="field">
                   <label for="nama">Nama Lengkap</label>
@@ -163,13 +168,17 @@
                     <path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" />
                   </svg>
                 </button>
-                <p class="form-note">Formulir ini adalah demo tampilan. Untuk respons tercepat, kirim email langsung ke
-                  halo@Sannziee.studio.</p>
+
               </div>
 
-              <div class="form-success" data-form-success role="status">
-                Terima kasih! Pesan Anda sudah tercatat di tampilan demo ini. Untuk benar-benar terkirim, silakan
-                hubungi email atau WhatsApp yang tertera.
+              <div class="form-success" data-form-success role="status" aria-live="polite">
+                Terima kasih! Pesan Anda sudah terkirim ke sannziee.studio@gmail.com. Saya biasanya membalas dalam
+                1–2 hari kerja.
+              </div>
+
+              <div class="form-error" data-form-error role="alert">
+                Maaf, pesan belum terkirim. Silakan coba lagi atau kirim langsung ke
+                <a href="mailto:sannziee.studio@gmail.com">sannziee.studio@gmail.com</a>.
               </div>
             </form>
           </div>
@@ -223,7 +232,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261220c"></script>
 </body>
 
 </html>

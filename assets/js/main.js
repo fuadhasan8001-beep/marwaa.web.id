@@ -72,7 +72,7 @@
                 <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg>
                 </a>
-                <a href="mailto:halo@Sannziee.studio" aria-label="Email">
+                <a href="mailto:sannziee.studio@gmail.com" aria-label="Email">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
                 </a>
               </div>
@@ -93,9 +93,9 @@
             </div>
             <div class="footer-col">
               <h4>Terhubung</h4>
-              <a href="mailto:halo@Sannziee.studio">halo@Sannziee.studio</a><br>
+              <a href="mailto:sannziee.studio@gmail.com">sannziee.studio@gmail.com</a><br>
               <a href="https://wa.me/+6282142696781" target="_blank" rel="noopener">+62 821-4269-6781</a><br>
-              <a href="https://instagram.com/Sannziee" target="_blank" rel="noopener">_sannziie_0</a><br>
+              <a href="https://instagram.com/_sannziie_0" target="_blank" rel="noopener">_sannziie_0</a><br>
               <a href="kontak.html">Tulungagung, Indonesia</a>
             </div>
           </div>
@@ -257,6 +257,9 @@
   const form = document.querySelector("[data-contact-form]");
   if (form) {
     const success = document.querySelector("[data-form-success]");
+    const error = document.querySelector("[data-form-error]");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.innerHTML : "";
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const validateField = (field) => {
@@ -278,7 +281,7 @@
       });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       let valid = true;
       form.querySelectorAll("[required]").forEach((field) => {
@@ -291,11 +294,48 @@
         return;
       }
 
-      form.reset();
-      if (success) {
-        success.classList.add("is-visible");
-        success.scrollIntoView({ behavior: "smooth", block: "center" });
-        window.setTimeout(() => success.classList.remove("is-visible"), 9000);
+      if (success) success.classList.remove("is-visible");
+      if (error) error.classList.remove("is-visible");
+
+      const payload = {};
+      new FormData(form).forEach((value, key) => {
+        payload[key] = typeof value === "string" ? value.trim() : value;
+      });
+      const endpoint = "https://api.web3forms.com/submit";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-busy", "true");
+        submitBtn.textContent = "Mengirim…";
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+        const failed = !response.ok || result.success === false || result.success === "false";
+        if (failed) throw new Error(result.message || "Gagal mengirim pesan");
+
+        form.reset();
+        if (success) {
+          success.classList.add("is-visible");
+          success.scrollIntoView({ behavior: "smooth", block: "center" });
+          window.setTimeout(() => success.classList.remove("is-visible"), 9000);
+        }
+      } catch (err) {
+        if (error) {
+          error.classList.add("is-visible");
+          error.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute("aria-busy");
+          submitBtn.innerHTML = submitLabel;
+        }
       }
     });
   }

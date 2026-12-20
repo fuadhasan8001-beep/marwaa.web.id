@@ -21,7 +21,7 @@ Website portofolio multipage dengan nuansa **plum gelap + kartu krem**, tipograf
 - Animasi reveal saat scroll (dengan fallback aman)
 - Filter karya berdasarkan kategori
 - Accordion FAQ
-- Validasi formulir kontak + pesan sukses (demo)
+- Validasi formulir kontak + pengiriman nyata ke email via Web3Forms
 - Progress bar keahlian beranimasi
 - Semua gambar tersimpan lokal di `assets/img/`
 - Menghormati `prefers-reduced-motion`
@@ -51,6 +51,8 @@ portof-1/
 ├── layanan.html
 ├── perjalanan.html
 ├── kontak.html
+├── send.php              # (opsional) endpoint SMTP Gmail, tidak dipakai form saat ini
+├── mail-config.example.php
 ├── assets/
 │   ├── css/style.css     # design system + seluruh komponen
 │   ├── js/main.js        # header/footer, menu, reveal, filter, FAQ, form
@@ -64,10 +66,10 @@ portof-1/
 - **Navigasi & footer** — keduanya dirender dari `assets/js/main.js` (array `NAV` dan template footer), jadi cukup diubah di satu tempat.
 - **Konten** — setiap halaman berupa HTML statis; teks, harga, dan studi kasus dapat langsung diedit.
 - **Gambar** — ganti file di `assets/img/` dengan nama yang sama, atau perbarui atribut `src`.
-- **Formulir** — saat ini bersifat demo (menampilkan pesan sukses tanpa mengirim data). Hubungkan ke Formspree, API sendiri, atau `mailto:` bila diperlukan.
+- **Formulir** — mengirim ke `sannziee.studio@gmail.com` lewat Web3Forms (`https://api.web3forms.com/submit`). Isi `access_key` Web3Forms pada input tersembunyi di `kontak.html`.
 
 ## Catatan
 
 - Foto berasal dari [Unsplash](https://unsplash.com) dan disimpan lokal untuk keperluan demo.
 - Nama, kontak, dan studi kasus bersifat fiktif — silakan ganti dengan informasi Anda.
-- Formulir kontak tidak mengirim data ke server mana pun.
+- Formulir kontak memerlukan Access Key Web3Forms yang dikirim ke email tujuan saat pendaftaran.
