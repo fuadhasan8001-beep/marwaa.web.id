@@ -61,16 +61,10 @@
                 <span class="brand-mark" aria-hidden="true">S</span>
                 <span class="brand-text">Sannziee <em>Studio</em></span>
               </a>
-              <p>Studio desain independen yang membantu brand tumbuh melalui identitas visual, antarmuka digital, dan konten yang bercerita.</p>
+              <p>Studio independen yang membantu brand tumbuh melalui identitas visual, antarmuka digital, dan konten yang bercerita.</p>
               <div class="footer-socials">
-                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                <a href="https://instagram.com/_sannziie_0" target="_blank" rel="noopener" aria-label="Instagram">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg>
-                </a>
-                <a href="https://behance.net" target="_blank" rel="noopener" aria-label="Behance">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6a3 3 0 0 1 0 6H3zM3 12h7a3 3 0 0 1 0 6H3zM15 9h6a3 3 0 0 1 0 6h-6z"/></svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg>
                 </a>
                 <a href="mailto:sannziee.studio@gmail.com" aria-label="Email">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
@@ -94,7 +88,6 @@
             <div class="footer-col">
               <h4>Terhubung</h4>
               <a href="mailto:sannziee.studio@gmail.com">sannziee.studio@gmail.com</a><br>
-              <a href="https://wa.me/+6282142696781" target="_blank" rel="noopener">+62 821-4269-6781</a><br>
               <a href="https://instagram.com/_sannziie_0" target="_blank" rel="noopener">_sannziie_0</a><br>
               <a href="kontak.html">Tulungagung, Indonesia</a>
             </div>

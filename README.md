@@ -7,7 +7,7 @@ Website portofolio multipage dengan nuansa **plum gelap + kartu krem**, tipograf
 | Halaman | File | Isi |
 | --- | --- | --- |
 | Beranda | `index.html` | Hero, statistik, karya terpilih, CTA |
-| Tentang Saya | `tentang.html` | Profil, filosofi, pendekatan kerja, nilai |
+| Tentang Saya | `tentang.html` | Profil, filosofi, nilai |
 | Keahlian | `keahlian.html` | Skill card + progress bar, alat kerja |
 | Karya | `karya.html` | Filter kategori + grid studi kasus |
 | Layanan | `layanan.html` | Paket layanan, alur kerja, FAQ |
